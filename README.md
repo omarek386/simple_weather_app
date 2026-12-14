@@ -1,6 +1,6 @@
 <div align="center">
 
-![Simple Weather App Header](https://capsule-render.vercel.app/api?type=waving&color=0:21384A,50:396685,100:79ADAD&height=220&section=header&text=Simple%20Weather%20App&fontSize=44&fontColor=F0F6FC&fontAlignY=38&desc=Flutter%20Weather%20%26%20Forecast%20Client%20%E2%80%A2%20Cubit%20%E2%80%A2%20Dio%20%E2%80%A2%20WeatherAPI&descAlignY=58&descSize=16&animation=fadeIn)
+![Simple Weather App Header](assets/banner.svg)
 
 <p>
   <img src="https://img.shields.io/badge/Flutter-Multi--Platform-396685?style=for-the-badge&logo=flutter&logoColor=79ADAD&labelColor=21384A" alt="Flutter" />
@@ -263,6 +263,6 @@ A factual audit based strictly on inspecting the current repository snapshot (do
   </a>
 </p>
 
-![Simple Weather App Footer](https://capsule-render.vercel.app/api?type=waving&color=0:79ADAD,50:396685,100:21384A&height=120&section=footer&text=Omar%20Khalifa%20%E2%80%A2%20Alexandria%2C%20Egypt&fontSize=15&fontColor=F0F6FC&fontAlignY=70)
+![Simple Weather App Footer](assets/footer.svg)
 
 </div>
