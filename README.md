@@ -125,8 +125,15 @@ simple_weather_app/
 │           └── presentation/
 │               ├── screens/search_screen.dart
 │               └── widgets/                      # CountrySearchBar, SuggestionsBox
+├── docs/
+│   └── deep-review.md                            # File-by-file architecture, security, UX & performance audit
 ├── test/
-│   └── widget_test.dart                          # Default Flutter template smoke test
+│   ├── fixtures/weather_fixtures.dart            # Offline WeatherAPI JSON fixtures & fake HTTP overrides
+│   ├── logic/weather_cubit_test.dart             # WeatherCubit state transition tests
+│   ├── models/weather_models_test.dart           # Model JSON parsing & edge-case tests
+│   ├── presentation/formatting_and_widgets_test.dart  # Formatting, widget & AppRouter tests
+│   ├── services/weather_api_test.dart            # WeatherApi tests with fake Dio adapter
+│   └── widget_test.dart                          # Offline HomeScreen, SearchScreen & MyApp smoke tests
 ├── analysis_options.yaml
 └── pubspec.yaml
 ```
@@ -180,7 +187,7 @@ WeatherAPI.com (forecast.json / search.json)
    ```
 
    > [!WARNING]
-   > Do not commit your personal API key to version control. Keep `apiKey` empty in tracked commits or switch to `--dart-define` (see [Code Review Notes](#code-review-notes)).
+   > Do not commit your personal API key to version control. Keep `apiKey` empty in tracked commits or switch to `--dart-define` (see [Code Review Notes](#code-review-notes) and [`docs/deep-review.md`](docs/deep-review.md)).
 
 4. **Run the app**
 
@@ -188,7 +195,15 @@ WeatherAPI.com (forecast.json / search.json)
    flutter run
    ```
 
-5. **Static analysis** *(optional)*
+5. **Run unit & widget tests** *(offline — no API key or live network required)*
+
+   ```bash
+   flutter test
+   ```
+
+   Tests under [`test/`](test/) cover model JSON parsing, `WeatherApi` with a fake Dio adapter, `WeatherCubit` state transitions, display formatting, routing, and screen smoke tests using deterministic local fixtures.
+
+6. **Static analysis** *(optional)*
 
    ```bash
    flutter analyze
@@ -201,7 +216,7 @@ WeatherAPI.com (forecast.json / search.json)
 
 ## Code Review Notes
 
-A factual audit based strictly on inspecting the current repository snapshot (documentation only — **no code changes** were made in this branch).
+A factual audit based strictly on inspecting the current repository snapshot (documentation & tests only — **no application code under `lib/` was modified**). For the full file-by-file review covering architecture, state management, API & error handling, API-key security, model parsing robustness, UI/UX & accessibility, performance, and prioritized suggestions, see [**`docs/deep-review.md`**](docs/deep-review.md).
 
 ### Strengths
 
